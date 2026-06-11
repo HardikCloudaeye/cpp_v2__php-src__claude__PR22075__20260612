@@ -203,7 +203,7 @@ U_CFUNC PHP_FUNCTION(intlcal_get_available_locales)
 
 	int32_t count;
 	const Locale *availLocales = Calendar::getAvailableLocales(count);
-	array_init_size(return_value, count);
+	array_init(return_value);
 	for (int i = 0; i < count; i++) {
 		Locale locale = availLocales[i];
 		add_next_index_string(return_value, locale.getName());
@@ -373,7 +373,7 @@ static void _php_intlcal_before_after(
 
 	when_co = Z_INTL_CALENDAR_P(when_object);
 	if (when_co->ucal == NULL) {
-		zend_argument_error(NULL, hasThis() ? 1 : 2, "is uninitialized");
+		zend_argument_error(NULL, 2, "is uninitialized");
 		RETURN_THROWS();
 	}
 
@@ -796,7 +796,7 @@ U_CFUNC PHP_FUNCTION(intlcal_is_equivalent_to)
 
 	other_co = Z_INTL_CALENDAR_P(other_object);
 	if (other_co->ucal == NULL) {
-		zend_argument_error(NULL, hasThis() ? 1 : 2, "is uninitialized");
+		zend_argument_error(NULL, 2, "is uninitialized");
 		RETURN_THROWS();
 	}
 
@@ -933,7 +933,7 @@ U_CFUNC PHP_FUNCTION(intlcal_equals)
 	CALENDAR_METHOD_FETCH_OBJECT;
 	other_co = Z_INTL_CALENDAR_P(other_object);
 	if (other_co->ucal == NULL) {
-		zend_argument_error(NULL, hasThis() ? 1 : 2, "is uninitialized");
+		zend_argument_error(NULL, 2, "is uninitialized");
 		RETURN_THROWS();
 	}
 

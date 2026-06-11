@@ -67,14 +67,14 @@ string(%d) "X-Powered-By: PHP/%d.%d.%s
 Expires: %s
 Cache-Control: no-store, no-cache, must-revalidate
 Pragma: no-cache
-Set-Cookie: PHPSESSID=%s; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=%s; path=/
 Content-type: text/html; charset=UTF-8
 
 bool(true)
-Set-Cookie: PHPSESSID=%s; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=%s; path=/
 bool(true)
 bool(true)
-Set-Cookie: PHPSESSID=%s; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=%s; path=/
 bool(true)
 bool(true)
 string(32) "%s"
