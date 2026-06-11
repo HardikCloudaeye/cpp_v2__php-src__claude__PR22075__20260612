@@ -18,6 +18,7 @@
 #include "php_uri_decl.h"
 
 extern zend_class_entry *php_uri_ce_rfc3986_uri;
+extern zend_class_entry *php_uri_ce_rfc3986_uri_type;
 extern zend_class_entry *php_uri_ce_whatwg_url;
 extern zend_class_entry *php_uri_ce_comparison_mode;
 extern zend_class_entry *php_uri_ce_exception;
@@ -147,7 +148,7 @@ typedef struct php_uri_object {
 } php_uri_object;
 
 static inline php_uri_object *php_uri_object_from_obj(zend_object *object) {
-	return ZEND_CONTAINER_OF(object, php_uri_object, std);
+	return (php_uri_object*)((char*)(object) - offsetof(php_uri_object, std));
 }
 
 #define Z_URI_OBJECT_P(zv) php_uri_object_from_obj(Z_OBJ_P((zv)))
